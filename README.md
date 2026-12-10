@@ -1,6 +1,7 @@
 # Klix
 
 [![npm version](https://img.shields.io/npm/v/@biggora/klix.svg)](https://www.npmjs.com/package/@biggora/klix)
+[![npm downloads](https://img.shields.io/npm/dw/%40biggora%2Fklix.svg)](https://www.npmjs.com/package/@biggora/klix)
 [![Unit Tests](https://github.com/biggora/klix/actions/workflows/unit-tests.yml/badge.svg)](https://github.com/biggora/klix/actions/workflows/unit-tests.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 
@@ -69,7 +70,20 @@ console.log(purchase.checkout_url);
 
 Use a durable order reference and store the returned purchase `id`. Klix can return asynchronous states for capture, charge, release, and refund operations, so webhook delivery is the safest place to finalize order state.
 
-## Main API Surface
+## API Reference
+
+### Client options
+
+| Option | Type | Default | Description |
+| --- | --- | --- | --- |
+| `apiKey` | `string` | required | Klix API key. |
+| `brandId` | `string` | required | Klix brand identifier. |
+| `baseUrl` | `string` | `https://portal.klix.app/api/v1/` | API base URL. |
+| `timeoutMs` | `number` | `30000` | Request timeout in milliseconds. |
+| `enablePaymentMethodsCache` | `boolean` | `true` | Enable the payment-methods cache. |
+| `paymentMethodsCacheTtlMs` | `number` | `60000` | Payment-methods cache lifetime in milliseconds. |
+
+### Main API surface
 
 ```ts
 klix.balance.get();
@@ -266,3 +280,11 @@ const app = await NestFactory.create(
 - `payoutMethods.list()` also injects configured `brandId`.
 - `purchases.create()` and billing template creation helpers inject configured `brandId` when omitted in request body.
 - Source of truth for generated types is current Klix OpenAPI schema at `https://portal.klix.app/api/schema/v1/`.
+
+## Contributing
+
+Bug reports and pull requests are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md) for bug-report details, pull-request expectations, code style, and validation commands.
+
+## License
+
+[MIT](LICENSE)
