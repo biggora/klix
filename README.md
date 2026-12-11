@@ -28,7 +28,7 @@ Create a purchase, redirect the customer to `checkout_url`, then confirm the fin
 ## Features
 
 - Full current REST surface from Klix OpenAPI schema
-- Typed resources for purchases, clients, billing, webhooks, statements, balance, payment methods
+- Typed resources for purchases, clients, billing, webhooks, statements, balance, payment methods, payout methods, and the public key resource
 - Built-in auth, timeout handling, error normalization, and pagination helpers
 - `paymentMethods.list()` server-side cache enabled by default for 60 seconds
 - Success callback signature verification through `/public_key/`
@@ -80,6 +80,7 @@ Use a durable order reference and store the returned purchase `id`. Klix can ret
 | `brandId` | `string` | required | Klix brand identifier. |
 | `baseUrl` | `string` | `https://portal.klix.app/api/v1/` | API base URL. |
 | `timeoutMs` | `number` | `30000` | Request timeout in milliseconds. |
+| `fetch` | `FetchLike` | `globalThis.fetch` | Optional custom fetch implementation. |
 | `enablePaymentMethodsCache` | `boolean` | `true` | Enable the payment-methods cache. |
 | `paymentMethodsCacheTtlMs` | `number` | `60000` | Payment-methods cache lifetime in milliseconds. |
 
@@ -89,6 +90,7 @@ Use a durable order reference and store the returned purchase `id`. Klix can ret
 klix.balance.get();
 klix.paymentMethods.list({ currency: 'EUR' });
 klix.payoutMethods.list({ currency: 'EUR' });
+klix.publicKey.get();
 
 klix.purchases.create(...);
 klix.purchases.read(id);
